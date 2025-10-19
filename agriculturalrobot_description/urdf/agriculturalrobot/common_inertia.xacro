@@ -1,0 +1,37 @@
+<?xml version="1.0"?> <!-- 声明XML文件版本为1.0，是XML文件的标准开头 -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="inertia_macros"> <!-- 定义机器人模型根元素，启用Xacro命名空间，用于宏定义与参数化 -->
+
+    <!-- 定义“盒子惯性”宏：计算长方体的惯性矩阵，参数为质量(m)、宽度(w)、高度(h)、深度(d) -->
+    <xacro:macro name="box_inertia" params="m w h d">
+        <inertial> <!-- URDF中定义连杆惯性属性的标签，包含质量和转动惯量 -->
+            <mass value="${m}" /> <!-- 设置连杆质量，值为传入的参数m -->
+            <!-- 计算长方体的惯性矩阵：根据转动惯量公式，均匀长方体绕各轴的转动惯量 -->
+            <inertia ixx="${(m/12) * (h*h + d*d)}" ixy="0.0" ixz="0.0" 
+                     iyy="${(m/12) * (w*w + d*d)}" iyz="0.0" 
+                     izz="${(m/12) * (w*w + h*h)}" />
+        </inertial>
+    </xacro:macro>
+
+    <!-- 定义“圆柱体惯性”宏：计算圆柱体的惯性矩阵，参数为质量(m)、半径(r)、高度(h) -->
+    <xacro:macro name="cylinder_inertia" params="m r h">
+        <inertial>
+            <mass value="${m}" /> <!-- 设置连杆质量 -->
+            <!-- 计算圆柱体的惯性矩阵：绕中心轴(z轴)的转动惯量为(1/2)mr²，绕x/y轴为(1/12)m(3r²+h²) -->
+            <inertia ixx="${(m/12) * (3*r*r + h*h)}" ixy="0" ixz="0" 
+                     iyy="${(m/12) * (3*r*r + h*h)}" iyz="0" 
+                     izz="${(m/2) * (r*r)}" />
+        </inertial>
+    </xacro:macro>
+
+    <!-- 定义“球体惯性”宏：计算球体的惯性矩阵，参数为质量(m)、半径(r) -->
+    <xacro:macro name="sphere_inertia" params="m r">
+        <inertial>
+            <mass value="${m}" /> <!-- 设置连杆质量 -->
+            <!-- 计算球体的惯性矩阵：均匀球体绕任意过质心轴的转动惯量为(2/5)mr² -->
+            <inertia ixx="${(2/5) * m * (r*r)}" ixy="0.0" ixz="0.0" 
+                     iyy="${(2/5) * m * (r*r)}" iyz="0.0" 
+                     izz="${(2/5) * m * (r*r)}" />
+        </inertial>
+    </xacro:macro>
+
+</robot>

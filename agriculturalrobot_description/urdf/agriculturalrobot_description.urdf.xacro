@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="agriculturalrobot">
+    <!-- 声明 base 模块 -->
+    <xacro:macro name="base_link" params="length width height">
+        <!-- 底座link定义，名称为base_link -->
+        <link name="base_link">
+            <visual>
+                <!-- 相对自身几何中心的偏移与旋转（无偏移无旋转） -->
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状：长方体，尺寸由传入的length（长）、width（宽）、height（高）决定 -->
+                <geometry>
+                    <box size="${length} ${width} ${height}" />
+                </geometry>
+                <!-- 材质保持蓝色（可根据需要修改） -->
+                <material name="blue">
+                    <color rgba="0.1 0.1 1.0 0.5" />
+                </material>
+            </visual>
+        </link>
+    </xacro:macro>
+    <!-- 声明 IMU 模块 -->
+    <xacro:macro name="imu_link" params="imu_name xyz">
+        <link name="${imu_name}_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.02 0.02 0.02" />
+                </geometry>
+            </visual>
+            <material name="black">
+                <color rgba="0 0 0 0.5" />
+            </material>
+        </link>
+        <joint name="${imu_name}_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="${imu_name}_link" />
+            <origin xyz="${xyz}" />
+        </joint>
+    </xacro:macro>
+    
+    <!-- 传递参数调用 base_link 模块 -->
+    <xacro:base_link length="0.5" width="0.3" height="0.15" />
+    <!-- 传递参数调用 imu 模块 -->
+    <xacro:imu_link imu_name="imu_up" xyz="0 0 0.02" />
+    <xacro:imu_link imu_name="imu_down" xyz="0 0 -0.02" />
+
+</robot>

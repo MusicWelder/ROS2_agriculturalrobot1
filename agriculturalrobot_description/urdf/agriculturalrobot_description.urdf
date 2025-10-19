@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot name="agriculturalrobot">
+    <!-- 机器人身体部位 -->
+    <link name="base_link">
+        <!-- 部件外观描述 -->   
+        <visual>
+            <!-- 沿自身几何中心的偏移与旋转量 -->
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <!-- 几何形状（长方体，尺寸单位为米） -->
+            <geometry>
+                <box size="0.5 0.3 0.15" /> <!-- 长0.5m(50cm)、宽0.3m(30cm)、高0.15m(15cm) -->
+            </geometry>
+            <!-- 材质（白色，不透明） -->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 1.0" />
+            </material>
+        </visual>
+    </link>
+
+    <!-- 机器人IMU部件 -->
+    <link name="imu_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.02 0.02 0.02" />
+            </geometry>
+        </visual>
+        <material name="black">
+            <color rgba="0 0 0 0.5" />
+        </material>
+    </link>
+
+    <!-- 机器人关节 -->
+    <joint name="imu_joint" type="fixed">
+        <!-- 父部件 -->
+        <parent link="base_link" />
+        <!-- 子部件 -->
+        <child link="imu_link" />
+        <!-- 子部件相对父部件的平移和旋转 -->
+        <origin xyz="0 0 0.03" rpy="0 0 0" />
+    </joint>
+
+</robot>

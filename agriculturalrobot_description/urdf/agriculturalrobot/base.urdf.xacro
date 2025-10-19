@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="agriculturalrobot">
+   <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/common_inertia.xacro" />
+    <!-- 声明 base 模块 -->
+    <xacro:macro name="base_xacro" params="length width height">
+        <link name="base_footprint"/>
+        <!-- 底座link定义，名称为base_link -->
+        <link name="base_link">
+            <visual>
+                <!-- 相对自身几何中心的偏移与旋转（无偏移无旋转） -->
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状：长方体，尺寸由传入的length（长）、width（宽）、height（高）决定 -->
+                <geometry>
+                    <box size="${length} ${width} ${height}" />
+                </geometry>
+                <!-- 材质保持蓝色（可根据需要修改） -->
+                <material name="white">
+                    <color rgba="0.1 0.1 1.0 0.5" />
+                </material>
+            </visual>
+
+            <collision>
+                <!-- 相对自身几何中心的偏移与旋转（无偏移无旋转） -->
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 几何形状：长方体，尺寸由传入的length（长）、width（宽）、height（高）决定 -->
+                <geometry>
+                    <box size="${length} ${width} ${height}" />
+                </geometry>
+                <!-- 材质保持蓝色（可根据需要修改） -->
+                <material name="white">
+                    <color rgba="0.1 0.1 1.0 0.5" />
+                </material>
+            </collision>
+
+            <xacro:box_inertia m="5" w="0.3" h="0.15" d="0.5" />
+            
+        </link>
+
+        
+        <joint name="base_joint" type="fixed">
+            <parent link="base_footprint"/>
+            <child link="base_link"/>
+            <origin xyz="0.0 0.0 ${height/2.0 + 0.1 - 0.0001}" rpy="0.0 0.0 0.0"/>
+        </joint>
+
+    </xacro:macro>
+</robot>
