@@ -13,7 +13,8 @@
         <!-- ============喷雾伸缩杆================ -->
         <link name="spray_cylinder_link">
             <visual>
-                <origin xyz="0 0 0" rpy="0 0 0" />
+                <!-- 调整几何中心，使杆底部与关节位置对齐 -->
+                <origin xyz="0 0 0.2" rpy="0 0 0" /> 
                 <geometry>
                     <cylinder length="0.40" radius="0.02" />
                 </geometry>
@@ -22,7 +23,7 @@
                 </material>
             </visual>
             <collision>
-                <origin xyz="0 0 0" rpy="0 0 0" />
+                <origin xyz="0 0 0.2" rpy="0 0 0" />
                 <geometry>
                     <cylinder length="0.40" radius="0.02" />
                 </geometry>
@@ -69,16 +70,10 @@
         <joint name="spray_head_joint" type="fixed">
             <parent link="spray_cylinder_link" />
             <child link="spray_head_link" />
-            <origin xyz="0 0 0.22" />
+            <origin xyz="0 0 0.42" /> <!-- 伸缩杆顶部位置（与杆长、伸缩范围对齐） -->
         </joint>
 
-        <!-- ============顶部摄像头关节================ -->
-        <!-- 定义摄像头与伸缩杆顶部之间的固定关节（camera_top_joint） -->
-        <joint name="camera_top_joint" type="fixed">
-            <parent link="spray_head_link" /> <!-- 该关节的父链接是喷雾伸缩杆（spray_cylinder_link） -->
-            <child link="camera_link" /> <!-- 该关节的子链接是camera_link（相机模块） -->
-            <origin xyz="0 0 0.03" /> <!-- 将摄像头固定在伸缩杆顶部，距离伸缩杆基点0.25米 -->
-        </joint>
+
 
     </xacro:macro>
 

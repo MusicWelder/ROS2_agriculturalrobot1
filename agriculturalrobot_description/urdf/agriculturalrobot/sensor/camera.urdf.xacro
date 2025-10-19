@@ -2,15 +2,15 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/common_inertia.xacro" />
     <!-- 定义一个xacro宏，名称为camera_xacro，接受一个参数xyz用于指定位置 -->
-    <xacro:macro name="camera_xacro" params="xyz">
+    <xacro:macro name="camera_xacro" params="camera_name xyz">
 
-        <gazebo reference="camera_link">
-            <material>Gazebo/Green</material>
+        <gazebo reference="${camera_name}_link">
+            <material>Gazebo/Red</material>
         </gazebo>
         
         <!-- ============相机模块================ -->
         <!-- 定义相机的链接（link），名称为camera_link -->
-        <link name="camera_link">
+        <link name="${camera_name}_link">
             <visual>
                 <!-- 定义相机的可视化模型 -->
                 <origin xyz="0 0 0.0" rpy="0 0 0" /> <!-- 相机的位置（0,0,0）和旋转角度（rpy=0, 0, 0） -->
@@ -19,7 +19,7 @@
                     <box size="0.02 0.10 0.02" />
                 </geometry>
                 <!-- 定义相机的材质为黑色 -->
-                <material name="black">
+                <material name="red">
                     <color rgba="0.0 0.0 0.0 0.8"/> <!-- rgba颜色值，表示黑色 -->
                 </material>
             </visual>
@@ -31,7 +31,7 @@
                     <box size="0.02 0.10 0.02" />
                 </geometry>
                 <!-- 定义相机的材质为黑色 -->
-                <material name="black">
+                <material name="red">
                     <color rgba="0.0 0.0 0.0 0.8"/> <!-- rgba颜色值，表示黑色 -->
                 </material>
             </collision>
@@ -40,12 +40,11 @@
 
         <!-- ============前置摄像头关节================ -->
         <!-- 定义前置摄像头与基座之间的固定关节（camera_front_joint） -->
-        <joint name="camera_front_joint" type="fixed">
+        <joint name="${camera_name}_joint" type="fixed">
             <parent link="base_link" /> <!-- 该关节的父链接是基座（base_link） -->
-            <child link="camera_link" /> <!-- 该关节的子链接是camera_link（相机模块） -->
+            <child link="${camera_name}_link" /> <!-- 该关节的子链接是camera_link（相机模块） -->
             <origin xyz="${xyz}" /> <!-- 设置该关节的位置，由参数xyz指定 -->
         </joint>
-
 
 
     </xacro:macro>

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- 定义一个xacro宏，名称为gazebo_control_plugin，插件控制机器人的驱动 -->
+    <xacro:macro name="gazebo_control_plugin">
+        <!-- 启动 Gazebo 插件 -->
+        <gazebo>
+            <!-- 定义一个插件，插件名称为diff_drive，用于控制四轮差速驱动 -->
+            <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+                
+                <!-- ROS 配置部分 -->
+                <ros>
+                    <!-- 设置命名空间为根目录（可以修改为具体命名空间） -->
+                    <namespace>/</namespace>
+                    <!-- 绑定 ROS 话题 cmd_vel 到 Gazebo 中的 cmd_vel，控制机器人的速度 -->
+                    <remapping>cmd_vel:=cmd_vel</remapping>
+                    <!-- 绑定 ROS 话题 odom 到 Gazebo 中的 odom，发布机器人的里程计数据 -->
+                    <remapping>odom:=odom</remapping>
+                </ros>
+
+                <!-- 设置更新频率为 30Hz，Gazebo 会每秒更新 30 次机器人状态 -->
+                <update_rate>30</update_rate>
+
+                <!-- 定义驱动轮子 -->
+                <!-- 左前轮的控制关节 -->
+                <left_joint>left_front_wheel_joint</left_joint>
+                <!-- 右前轮的控制关节 -->
+                <right_joint>right_front_wheel_joint</right_joint>
+                <!-- 左后轮的控制关节 -->
+                <left_rear_joint>left_rear_wheel_joint</left_rear_joint>
+                <!-- 右后轮的控制关节 -->
+                <right_rear_joint>right_rear_wheel_joint</right_rear_joint>
+
+                <!-- 轮子之间的距离，即前后两轮的间隔（用于差速控制） -->
+                <wheel_separation>0.4</wheel_separation>
+
+                <!-- 轮子的直径，单位米，用于计算轮子的转动速度与实际速度的关系 -->
+                <wheel_diameter>0.1</wheel_diameter>
+
+                <!-- 设置驱动轮的最大扭矩值 -->
+                <max_wheel_torque>20</max_wheel_torque>
+                <!-- 设置驱动轮的最大加速度 -->
+                <max_wheel_acceleration>1.0</max_wheel_acceleration>
+
+                <!-- 控制是否发布里程计（odom）数据 -->
+                <publish_odom>true</publish_odom>
+                <!-- 控制是否发布 odom 的 tf 数据（坐标变换） -->
+                <publish_odom_tf>true</publish_odom_tf>
+                <!-- 控制是否发布每个轮子的 tf 数据 -->
+                <publish_wheel_tf>true</publish_wheel_tf>
+
+                <!-- 设置 odometry（里程计）的框架名称 -->
+                <odometry_frame>odom</odometry_frame>
+                <!-- 设置机器人的基座框架名称 -->
+                <robot_base_frame>base_footprint</robot_base_frame>
+            </plugin>
+        </gazebo>
+    </xacro:macro>
+</robot>

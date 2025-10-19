@@ -1,57 +1,41 @@
 <?xml version="1.0"?>
-<!-- 声明这是一个XML文件，版本为1.0 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="agriculturalrobot">
-    <!-- 定义机器人模型，命名为 agriculturalrobot，并启用xacro命名空间（用于宏定义和引用） -->
+    <!-- 定义机器人模型，命名为 agriculturalrobot，并启用xacro命名空间 -->
 
     <!-- ================= 引入各个子模块文件 ================= -->
-    <!-- 包含底盘模块（base.urdf.xacro），定义了机器人的主体结构和轮子布局 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/base.urdf.xacro" />
-
-    <!-- 包含 IMU（惯性测量单元）模块，定义了IMU传感器的安装位置和模型 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/sensor/imu.urdf.xacro" />
-
-    <!-- 包含激光雷达（LiDAR）模块，定义了雷达的外观、支撑杆以及固定位置 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/sensor/laser.urdf.xacro" />
-
-    <!-- 包含摄像头模块，定义了机器人上的前置摄像头和伸缩杆顶部摄像头 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/sensor/camera.urdf.xacro" />
-
-    <!-- 包含喷雾系统模块（伸缩杆 + 喷雾头），定义喷药机构的外观与可伸缩关节 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/sensor/spray.urdf.xacro" />
-    <!-- 包含超声波测距 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/sensor/wave.urdf.xacro" />
-    <!-- 执行器 驱动轮 -->
     <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/actuator/wheel.urdf.xacro" />
 
+    <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/plugins/gazebo_control_plugin.xacro" />
 
     <!-- ================= 声明各个部件的实例 ================= -->
-
-    <!-- 声明底盘模块的参数（长、宽、高），用于生成机器人的主体结构 -->
     <xacro:base_xacro length="0.5" width="0.3" height="0.15" />
-
-    <!-- 在机器人上安装 IMU 模块，位置在（x=0, y=0, z=0.02） -->
-    <xacro:imu_xacro xyz="0 0 0.02" />
-
-    <!-- 在机器人上安装激光雷达模块，位置在（x=0, y=0, z=0.10） -->
+    <xacro:imu_xacro xyz="0 0 0.02" />卡
     <xacro:laser_xacro xyz="0 0 0.10" />
+    <!-- 前边的摄像头  -->
+    <xacro:camera_xacro camera_name="front_camera" xyz="0.24 0 0.085" />
+    <!-- 顶部的摄像头  -->
+    <xacro:camera_xacro camera_name="top_camera" xyz="0.18 0 0.505" />
 
-    <!-- 在机器人上安装摄像头模块，位置在（x=0.10, y=0, z=0.075） -->
-    <xacro:camera_xacro xyz="0.24 0 0.075" />
-    <!-- 在机器人上安装喷雾系统模块，位置根据需求调整（示例：x=-0.2 表示后方，z=0.1 表示高度） -->
-    <xacro:spray_xacro xyz="0.18 0 -0.03" />
-    <!-- 声明超声波测距模块 -->
-    <xacro:wave_xacro xyz="0.25 0 0.08" />
-    <!-- 声明四个驱动轮（左前、右前、左后、右后） -->
-    <!-- 左前轮：前方+x，左方+y，z轴位置与地面对齐 -->
-    <xacro:wheel_xacro wheel_name="front_left" xyz="0.2 0.15 -0.08" />
 
-    <!-- 右前轮：前方+x，右方-y（对称左前轮） -->
-    <xacro:wheel_xacro wheel_name="front_right" xyz="0.2 -0.15 -0.08" />
+    <!-- 🔴 关键修改：调整喷雾系统的安装z坐标，使伸缩杆底部与底座上表面对齐 -->
+    <xacro:spray_xacro xyz="0.18 0 -0.05" />  
+    <!-- 左边的超声波模块  -->
+    <xacro:wave_xacro wave_name="wave_left" xyz="0.25 0.13 0.085" />
+    <!-- 右边的超声波模块  -->
+    <xacro:wave_xacro wave_name="wave_right" xyz="0.25 -0.13 0.085" />
 
-    <!-- 左后轮：后方-x，左方+y（对称左前轮） -->
-    <xacro:wheel_xacro wheel_name="rear_left" xyz="-0.2 0.15 -0.08" />
+    <xacro:wheel_xacro wheel_name="left_front" xyz="0.2 0.15 -0.08" />
+    <xacro:wheel_xacro wheel_name="right_front" xyz="0.2 -0.15 -0.08" />
+    <xacro:wheel_xacro wheel_name="left_rear" xyz="-0.2 0.15 -0.08" />
+    <xacro:wheel_xacro wheel_name="right_rear" xyz="-0.2 -0.15 -0.08" />
 
-    <!-- 右后轮：后方-x，右方-y（对称右前轮） -->
-    <xacro:wheel_xacro wheel_name="rear_right" xyz="-0.2 -0.15 -0.08" />
+    <!-- Gazebo插件 -->
+    <xacro:gazebo_control_plugin/>
 
 </robot>

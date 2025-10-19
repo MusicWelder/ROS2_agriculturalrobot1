@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find agriculturalrobot_description)/urdf/agriculturalrobot/common_inertia.xacro" />
-    <xacro:macro name="wave_xacro" params="xyz">
+    <xacro:macro name="wave_xacro" params="wave_name xyz">
 
-        <gazebo reference="wave_link">
+        <gazebo reference="${wave_name}_link">
             <material>Gazebo/Blue</material>
         </gazebo>
 
-        <link name="wave_link">
+        <link name="${wave_name}_link">
             <visual>
                 <origin xyz="0 0 00" rpy="0 0 0" />
                 <geometry>
@@ -29,9 +29,9 @@
             <xacro:box_inertia m="0.05" w="0.02" h="0.02" d="0.02" />
         </link>
 
-        <joint name="wave_joint" type="fixed">
+        <joint name="${wave_name}_joint" type="fixed">
             <parent link="base_link" />
-            <child link="wave_link" />
+            <child link="${wave_name}_link" />
             <origin xyz="${xyz}" />
         </joint>
     </xacro:macro>
